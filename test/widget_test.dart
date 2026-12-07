@@ -1,6 +1,7 @@
 import 'package:cbl/cbl.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:vendas_app/src/app.dart';
 import 'package:vendas_app/src/dependencies.dart';
 import 'package:vendas_app/src/services/couchbase_service.dart';
@@ -30,6 +31,8 @@ void main() {
     when(() => mockResultSet.allResults()).thenAnswer((_) async => []);
 
     AppDependencies.couchbaseService = mockCouchbaseService;
+    SharedPreferences.setMockInitialValues({});
+    AppDependencies.sharedPreferences = await SharedPreferences.getInstance();
 
     // Build our app and trigger a frame.
     await tester.pumpWidget(const App());
