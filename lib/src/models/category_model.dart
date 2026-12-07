@@ -18,4 +18,12 @@ class CategoryModel {
       name: name ?? this.name,
     );
   }
+
+  Map<String, Object?> toMap() {
+    return {'id': id, 'name': name};
+  }
+
+  factory CategoryModel.fromMap(Map<String, Object?> map) {
+    return CategoryModel(id: map['id'] as String, name: map['name'] as String);
+  }
 }

@@ -26,4 +26,17 @@ class ClientModel {
       phone: phone ?? this.phone,
     );
   }
+
+  Map<String, Object?> toMap() {
+    return {'id': id, 'name': name, 'email': email, 'phone': phone};
+  }
+
+  factory ClientModel.fromMap(Map<String, Object?> map) {
+    return ClientModel(
+      id: map['id'] as String,
+      name: map['name'] as String,
+      email: map['email'] as String,
+      phone: map['phone'] as String,
+    );
+  }
 }
