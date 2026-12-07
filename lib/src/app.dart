@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:vendas_app/src/application/ui/ui_config.dart';
 
 import 'dependencies.dart';
@@ -15,12 +16,14 @@ import 'features/category/category_list_page.dart';
 import 'features/settings/settings_viewmodel.dart';
 
 class App extends StatelessWidget {
-  const App({super.key});
+  const App({super.key, required this.preferences});
+
+  final SharedPreferences preferences;
 
   @override
   Widget build(BuildContext context) {
     return MultiProvider(
-      providers: appProviders,
+      providers: appProviders(preferences),
       child: Consumer<SettingsViewModel>(
         builder: (context, settingsViewModel, child) {
           return MaterialApp(

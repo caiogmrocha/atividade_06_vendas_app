@@ -1,5 +1,6 @@
 import 'package:provider/provider.dart';
 import 'package:provider/single_child_widget.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:vendas_app/src/data/datasources/local/category/category_memory_local_datasource.dart';
 import 'package:vendas_app/src/data/datasources/local/client/client_memory_local_datasource.dart';
 import 'package:vendas_app/src/data/datasources/local/order/order_memory_local_datasource.dart';
@@ -15,7 +16,7 @@ import 'package:vendas_app/src/features/order/order_viewmodel.dart';
 import 'package:vendas_app/src/features/product/product_viewmodel.dart';
 import 'package:vendas_app/src/features/settings/settings_viewmodel.dart';
 
-List<SingleChildWidget> get appProviders {
+List<SingleChildWidget> appProviders(SharedPreferences preferences) {
   // Inicialização de DataSources
   final clientDatasource = ClientMemoryLocalDatasource();
   final productDatasource = ProductMemoryLocalDatasource();
@@ -45,7 +46,7 @@ List<SingleChildWidget> get appProviders {
       create: (_) => CartViewModel(orderRepository),
     ),
     ChangeNotifierProvider(
-      create: (_) => SettingsViewModel(),
+      create: (_) => SettingsViewModel(preferences),
     ),
   ];
 }
